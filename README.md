@@ -13,8 +13,8 @@ Everything is read locally from `~/.claude/projects/**/*.jsonl`. Nothing leaves 
 
 ## Download and install (no build needed)
 
-1. Download **ClaudeUsage.zip** from the [latest release](https://github.com/rshnkunwar/claude-usage/releases/latest).
-2. Unzip it and drag **ClaudeUsage.app** into `/Applications`.
+1. Download **ClaudeUsage.dmg** (or **ClaudeUsage.zip**) from the [latest release](https://github.com/rshnkunwar/claude-usage/releases/latest).
+2. Open the dmg (or unzip) and drag **ClaudeUsage.app** into `/Applications`.
 3. The app is not notarized by Apple, so macOS will block the first launch. Either:
    - Right-click the app → **Open** → **Open**, or
    - run `xattr -dr com.apple.quarantine /Applications/ClaudeUsage.app` in Terminal.
@@ -30,13 +30,14 @@ Requires Xcode or the Command Line Tools (Swift 5.9+).
 ./build.sh            # builds a universal ClaudeUsage.app
 ./build.sh --install  # also copies it to /Applications
 ./build.sh --zip      # also creates ClaudeUsage.zip for distribution
+./build.sh --dmg      # also creates ClaudeUsage.dmg (drag-to-Applications installer)
 ```
 
 ## Publish a release
 
 ```sh
 ./build.sh --zip
-gh release create v1.0.0 ClaudeUsage.zip --title "v1.0.0" --notes "Release notes"
+gh release create v1.0.0 ClaudeUsage.zip ClaudeUsage.dmg --title "v1.0.0" --notes "Release notes"
 ```
 
 ## Notes

@@ -4,3 +4,4 @@ ClaudeUsage.zip
 .DS_Store
 *.xcodeproj
 .swiftpm/
+*.dmg

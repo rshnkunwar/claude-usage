@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Builds ClaudeUsage.app (menu-bar only, no Dock icon). Usage: ./build.sh [--install]
+# Builds ClaudeUsage.app (menu-bar only, no Dock icon). Usage: ./build.sh [--install|--zip|--dmg]
 set -e
 cd "$(dirname "$0")"
 swift build -c release --arch arm64 --arch x86_64
@@ -21,4 +21,10 @@ PL
 codesign --force --sign - $APP
 [[ "$1" == "--install" ]] && { rm -rf /Applications/$APP; cp -R $APP /Applications/; echo "Installed to /Applications"; }
 [[ "$1" == "--zip" ]] && { rm -f ClaudeUsage.zip; ditto -c -k --keepParent $APP ClaudeUsage.zip; echo "Created ClaudeUsage.zip"; }
+[[ "$1" == "--dmg" ]] && {
+  rm -f ClaudeUsage.dmg; STAGE=$(mktemp -d)
+  cp -R $APP "$STAGE/"; ln -s /Applications "$STAGE/Applications"
+  hdiutil create -volname ClaudeUsage -srcfolder "$STAGE" -ov -format UDZO ClaudeUsage.dmg >/dev/null
+  rm -rf "$STAGE"; echo "Created ClaudeUsage.dmg"
+}
 echo "Built $APP"
