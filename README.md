@@ -20,14 +20,14 @@ Everything is read locally from `~/.claude/projects/**/*.jsonl`. Nothing leaves 
    - run `xattr -dr com.apple.quarantine /Applications/ClaudeUsage.app` in Terminal.
 4. Look for the sparkle icon in the menu bar.
 
-Requires macOS 14 or later. Works on Apple Silicon and Intel. To start it at login: System Settings → General → Login Items → add ClaudeUsage.
+Requires macOS 14 or later. Apple Silicon only. To start it at login: System Settings → General → Login Items → add ClaudeUsage.
 
 ## Build from source
 
 Requires Xcode or the Command Line Tools (Swift 5.9+).
 
 ```sh
-./build.sh            # builds a universal ClaudeUsage.app
+./build.sh            # builds an Apple Silicon ClaudeUsage.app
 ./build.sh --install  # also copies it to /Applications
 ./build.sh --zip      # also creates ClaudeUsage.zip for distribution
 ./build.sh --dmg      # also creates ClaudeUsage.dmg (drag-to-Applications installer)
